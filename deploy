@@ -1,0 +1,4 @@
+ssh root@23.239.11.82 'mkdir -p /var/www/flask-apps/customizable-chatbot-client-demo'
+
+scp -r . root@23.239.11.82:/var/www/flask-apps/customizable-chatbot-client-demo
+
