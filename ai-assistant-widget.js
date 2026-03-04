@@ -102,10 +102,13 @@
     container.scrollTop = container.scrollHeight;
   }
 
-  async function requestAnswer({ serverUrl, clientSite, fullPrompt }) {
+  async function requestAnswer({ serverUrl, clientSite, fullPrompt, conversationContext }) {
     const url = new URL(serverUrl);
     url.searchParams.set("client_site", clientSite);
     url.searchParams.set("prompt", fullPrompt);
+    if (conversationContext) {
+      url.searchParams.set("conversation_context", conversationContext);
+    }
 
     const res = await fetch(url.toString(), {
       method: "GET",
@@ -321,6 +324,7 @@
           serverUrl: cfg.serverUrl,
           clientSite: cfg.clientSite,
           fullPrompt,
+          conversationContext: context,
         });
 
         removeTypingRow(typingRow);
@@ -399,4 +403,3 @@
     autoInit();
   }
 })();
-
